@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекс</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" type="image/png" sizes="512x512" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Рекс"><meta name="application-name" content="Рекс"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<style>
+:root{--l0:#f2f2f7;--l1:#fff;--l2:#fff;--l3:#0b0b0f;--l4:#66666e;--l5:#00000014;--l6:#7676801f;--l7:#1151a3;--l8:#d92c20;--l9:#b35c00;--l10:#1b7f3b;--l11:#7a3fd0;--l12:#f0382b;--l13:#f28c00;--l14:#2fb457;--l15:#fff;--l16:#ffffffc9;--l17:#ffffffb0;--l18:#fff;--l19:#fff;--l20:#fff;--l21:#0003;--l22:#fff;--l23:#1c1c1e;--l24:#1151a3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--l0:#000;--l1:#1c1c1e;--l2:#2c2c2e;--l3:#fff;--l4:#a1a1aa;--l5:#ffffff1c;--l6:#7676803d;--l7:#5cc0e6;--l8:#ff6259;--l9:#ffab2e;--l10:#3ddc68;--l11:#c08bff;--l12:#ff6259;--l13:#ffab2e;--l14:#3ddc68;--l15:#000;--l16:#2a2a2dc9;--l17:#ffffff1f;--l18:#00122b;--l19:#636366;--l20:#00210c;--l21:#fff5;--l22:#2b0300;--l23:#f2f2f7;--l24:#fff}}:root[data-theme=dark]{--l0:#000;--l1:#1c1c1e;--l2:#2c2c2e;--l3:#fff;--l4:#a1a1aa;--l5:#ffffff1c;--l6:#7676803d;--l7:#5cc0e6;--l8:#ff6259;--l9:#ffab2e;--l10:#3ddc68;--l11:#c08bff;--l12:#ff6259;--l13:#ffab2e;--l14:#3ddc68;--l15:#000;--l16:#2a2a2dc9;--l17:#ffffff1f;--l18:#00122b;--l19:#636366;--l20:#00210c;--l21:#fff5;--l22:#2b0300;--l23:#f2f2f7;--l24:#fff}
+:root{color-scheme:light dark;--bg:var(--l0);--card:var(--l1);--up:var(--l2);--ink:var(--l3);--sub:var(--l4);--line:var(--l5);--fill:var(--l6);--blue:var(--l7);--sky:#50badf;--red:var(--l8);--org:var(--l9);--grn:var(--l10);--pur:var(--l11);--rf:var(--l12);--of:var(--l13);--gf:var(--l14);--ease:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}svg{display:block}a{color:var(--blue)}
+#app{height:100%;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 120px}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 2px 14px}
+h1{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.028em}header p{color:var(--sub);font-size:15px;font-weight:500;margin-bottom:3px}
+h2{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:26px 4px 10px;display:flex;gap:8px;align-items:baseline}h2 span{color:var(--sub);font-weight:600;font-size:17px}
+.card{background:var(--card);border-radius:22px;overflow:hidden}
+.ava{--s:38px;width:var(--s);height:var(--s);border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:calc(var(--s)*.37);letter-spacing:0}
+.press{transition:transform .28s var(--ease),opacity .2s}.press:active{transform:scale(.965);opacity:.85}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ring{display:flex;align-items:center;gap:20px;padding:20px}
+.ring svg{width:132px;height:132px;flex:none}.ring circle{fill:none;stroke-width:15;transition:stroke-dasharray .9s var(--ease),stroke-dashoffset .9s var(--ease)}
+.ring b{font-size:21px;line-height:1.18;letter-spacing:-.02em;display:block}.ring p{color:var(--sub);font-size:15px;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px}
+.tile i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--l15)}.tile i svg{width:19px}
+.tile b{font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.tile span{grid-column:1/-1;color:var(--sub);font-size:15px;font-weight:600}
+/* rows */
+.row{display:flex;width:100%;gap:12px;align-items:center;padding:12px 16px;position:relative;min-height:64px;transition:background .15s}
+.row:active{background:var(--fill)}.row+.row::before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--line)}
+.row .t{flex:1}.row .t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.28;overflow-wrap:anywhere}
+.row .t small{display:block;color:var(--sub);font-size:14px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;color:var(--c,var(--sub));background:color-mix(in srgb,var(--c,#767680) 15%,transparent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hot{color:var(--red);font-weight:700}
+.empty{padding:38px 24px;text-align:center;color:var(--sub)}.empty svg{margin:0 auto 12px}.hi{display:flex;align-items:center;gap:12px}.pup{flex:none;overflow:visible}.pup .earl{transform-origin:34px 20px;animation:earl 5s ease-in-out infinite}.pup .earr{transform-origin:86px 20px;animation:earr 5s ease-in-out infinite}@keyframes earl{0%,86%,100%{transform:none}90%{transform:rotate(9deg)}94%{transform:rotate(-4deg)}}@keyframes earr{0%,86%,100%{transform:none}90%{transform:rotate(-9deg)}94%{transform:rotate(4deg)}}.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+/* nav */
+nav{position:fixed;z-index:5;left:50%;translate:-50% 0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:5px;border-radius:99px;background:var(--l16);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 8px 34px #00000029,inset 0 0 0 1px var(--l17)}
+nav button{width:80px;height:54px;border-radius:99px;display:grid;place-content:center;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--sub);transition:color .2s,background .3s var(--ease)}
+nav svg{width:24px;height:24px}nav button[aria-current=page]{color:var(--blue);background:var(--fill)}
+.add{width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--l18);display:grid;place-items:center;flex:none}.add svg{width:24px}
+/* controls */
+.seg{display:flex;background:var(--fill);border-radius:99px;padding:3px}.seg button{flex:1;min-height:38px;border-radius:99px;text-align:center;font-size:15px;font-weight:600;padding:0 12px;transition:background .25s var(--ease)}.seg button[aria-pressed=true]{background:var(--l19);box-shadow:0 2px 8px #0000001f}
+.search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:99px;padding:0 14px;margin-bottom:12px}.search svg{width:20px;color:var(--sub);flex:none}.search input{flex:1;border:0;background:none;outline:0;height:44px}.search:focus-within{box-shadow:0 0 0 2px var(--blue)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px;scrollbar-width:none}.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:var(--card);font-size:15px;font-weight:600}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 16px;border-radius:99px;font-weight:650;text-align:center;background:var(--fill);color:var(--blue)}.btn.main{background:var(--blue);color:var(--l18)}.btn.ok{background:var(--grn);color:var(--l20)}.btn.bad{color:var(--red)}.btn[disabled]{opacity:.45;pointer-events:none}.btn svg{width:21px}
+/* sheet */
+.veil{position:fixed;inset:0;z-index:10;background:#0000;transition:background .35s;display:flex;align-items:flex-end;justify-content:center}.veil.on{background:#00000066}
+.sheet{width:100%;max-width:600px;max-height:94%;background:var(--bg);border-radius:30px 30px 0 0;display:flex;flex-direction:column;transform:translateY(102%);transition:transform .5s var(--ease);box-shadow:0 -10px 50px #0003}.on .sheet{transform:none}
+.grab{flex:none;padding:9px 16px 6px;touch-action:none;cursor:grab}.grab::before{content:"";display:block;width:38px;height:5px;border-radius:9px;background:var(--l21);margin:0 auto 8px}.grab div{display:flex;align-items:center;justify-content:space-between;min-height:40px}.grab b{font-size:17px;font-weight:700}
+.x{width:44px;height:44px;display:grid;place-items:center;margin-right:-6px}.x svg{width:32px;padding:8px;border-radius:50%;background:var(--fill);color:var(--sub);height:32px}
+.body{overflow-y:auto;padding:4px 16px 20px;overscroll-behavior:contain}.foot{flex:none;padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;background:var(--bg);border-top:1px solid var(--line)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{font-size:26px;line-height:1.16;font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere;margin:2px 2px 14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 2px 16px}.steps div{font-size:13px;font-weight:600;color:var(--sub);line-height:1.2}.steps div::before{content:"";display:block;height:6px;border-radius:9px;background:var(--fill);margin-bottom:7px}.steps .d::before{background:var(--blue)}.steps .n{color:var(--ink)}.steps .n::before{background:linear-gradient(90deg,var(--blue) 50%,var(--fill) 50%)}.steps.fin .d::before{background:var(--grn)}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;align-items:center}.kv+.kv{border-top:1px solid var(--line)}.kv>span:first-child{color:var(--sub);flex:none}.kv>:last-child{text-align:right;font-weight:600}.who{display:flex;align-items:center;gap:8px}
+.note{padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}.note small{display:block;color:var(--sub);font-size:14px;font-weight:600;margin-bottom:3px}
+.turn{border-radius:18px;background:var(--fill);padding:12px 16px;margin-bottom:12px;font-weight:600;color:var(--sub)}.turn.you{background:var(--blue);color:var(--l18)}.turn b{display:block;font-size:14px;opacity:.8}.card+.card,.card+.ask,.ask+.card{margin-top:12px}.ask{background:color-mix(in srgb,var(--org) 14%,var(--card));border-radius:22px;padding:16px;display:grid;gap:12px}
+.ev{display:flex;gap:10px;padding:9px 2px}.ev p{font-size:15px;overflow-wrap:anywhere;white-space:pre-wrap}.ev small{color:var(--sub);font-size:13px}.bub{background:var(--card);border-radius:18px;padding:8px 13px;margin-top:4px;width:fit-content;max-width:100%}
+.f{margin-bottom:14px}.say{background:var(--card);border-radius:18px;overflow:hidden}.say:focus-within{box-shadow:0 0 0 2px var(--blue)}.say textarea{display:block;border-radius:0;background:none;padding-bottom:4px;outline:0;min-height:88px}.mic{display:flex;align-items:center;gap:8px;min-height:44px;margin:2px 8px 8px;padding:0 14px 0 10px;border-radius:99px;font-size:15px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,transparent);transition:background .25s,color .25s}.mic svg{width:22px;flex:none}.mic[aria-pressed=true]{background:var(--red);color:var(--l22)}.mic[aria-pressed=true] svg{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.28)}}.lab{display:block;font-size:15px;font-weight:600;color:var(--sub);margin:0 4px 6px}
+textarea,.in{width:100%;border:0;border-radius:18px;background:var(--card);padding:14px 16px;min-height:52px;outline-offset:0;resize:none}textarea{min-height:104px}
+.pick{display:grid;gap:8px;margin-bottom:16px}.pick button{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px;min-height:58px}.pick small{display:block;color:var(--sub);font-size:14px}.pick span:not(.ava){flex:1;font-weight:600}.pick [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--blue)}.pick em{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}.pick [aria-pressed=true] em{background:var(--blue);box-shadow:inset 0 0 0 6px var(--blue),inset 0 0 0 20px var(--l18)}
+.sw{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border-radius:18px;padding:12px 16px;min-height:56px;font-weight:600}.sw i{width:54px;height:32px;border-radius:99px;background:var(--fill);padding:3px;transition:background .25s}.sw i::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0004;transition:transform .35s var(--ease)}.sw[aria-checked=true] i{background:var(--red)}.sw[aria-checked=true] i::before{transform:translateX(22px)}
+.err{color:var(--red);font-weight:600;font-size:15px;padding:0 4px}.err:empty{display:none}
+/* team */
+.grid{display:grid;gap:12px}.dep{padding:18px;display:block;width:100%;background:var(--card);border-radius:22px}.dep h3{font-size:22px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center}.dep p{color:var(--sub);font-size:15px}
+.bar{display:flex;gap:3px;height:12px;margin:14px 0 10px;border-radius:99px;overflow:hidden;background:var(--fill)}.bar i{background:var(--c);transition:width .8s var(--ease)}.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:600}.leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.load{width:88px;height:8px;border-radius:9px;background:var(--fill);overflow:hidden;flex:none}.load i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.prof{text-align:center;padding:26px 16px 22px}.prof .ava{--s:92px;margin:0 auto 12px}.prof b{font-size:24px;letter-spacing:-.02em;display:block;line-height:1.2}.prof p{color:var(--sub)}
+.gauge{display:block;height:10px;border-radius:9px;background:var(--fill);position:relative;overflow:hidden}.gauge i{display:block;height:100%;border-radius:9px;transition:width .7s var(--ease)}.gauge::after{content:"";position:absolute;left:calc(50% - 1.5px);top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}.two-bars{display:grid;gap:8px;margin-top:8px}.two-bars div{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}.two-bars span{color:var(--sub)}.two-bars i{height:10px;border-radius:9px;background:var(--fill);overflow:hidden}.two-bars em{display:block;height:100%;border-radius:9px;transition:width .7s var(--ease)}.two-bars b{font-weight:650;min-width:64px;text-align:right}.times{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15px;color:var(--sub)}.times b{color:var(--ink);font-weight:600}.hint{font-size:15px;color:var(--sub);margin:0 4px 16px}.hint b{color:var(--ink)}.warn{background:color-mix(in srgb,var(--red) 11%,var(--card));border-radius:18px;padding:13px 16px;margin-bottom:14px}.link{color:var(--blue);font-weight:600}
+/* status */
+#toast{position:fixed;z-index:30;top:14px;left:50%;transform:translate(-50%,-90px);background:var(--l23);color:var(--l15);padding:12px 20px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .5s var(--ease);max-width:92vw;text-align:center}#toast.on{transform:translate(-50%,0)}
+.win{position:fixed;inset:0;z-index:25;display:grid;place-items:center;pointer-events:none}.win div{animation:pop 1.5s var(--ease) both;filter:drop-shadow(0 14px 30px #0005)}@keyframes pop{0%{transform:scale(.3);opacity:0}25%,75%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.mark{font-family:Unbounded,Inter,sans-serif;font-weight:800;letter-spacing:.01em;color:var(--l24)}.mark span{color:var(--sky)}.wm{display:block;width:auto}.login .mark .wm{margin:auto}.top{display:flex;align-items:center;gap:9px}.side{display:none}nav[hidden]{display:none}.brand{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px 0 6px;font-size:24px}.login{height:100%;display:grid;place-content:center;gap:14px;padding:24px;max-width:420px;margin:auto;text-align:center}.login .logo{width:124px;height:124px;border-radius:32px;background:linear-gradient(145deg,#1d66c2,#0f4a98);display:grid;place-items:center;margin:auto}
+.fade{animation:fade .35s var(--ease)}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(min-width:700px){.hero{grid-template-columns:1.1fr 1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}.veil{align-items:center;padding:24px}.sheet{border-radius:30px;overflow:hidden;max-height:90vh;transform:translateY(30px) scale(.96);opacity:0;transition:transform .4s var(--ease),opacity .25s}.on .sheet{opacity:1}.grab::before{visibility:hidden;margin-bottom:0}}
+@media(min-width:1000px){main{padding:0 40px 60px 264px}nav{left:20px;top:20px;bottom:20px;translate:none;flex-direction:column;width:220px;border-radius:30px;padding:14px;gap:4px}nav button{width:100%;height:50px;display:flex;justify-content:flex-start;align-items:center;gap:12px;padding:0 16px;font-size:16px;border-radius:18px}body.demo nav{top:104px}.side{display:flex;align-items:center;gap:10px;padding:8px 10px 16px}nav .side .pup{width:46px;height:46px}nav .side .wm{width:auto;height:20px}.top .mark{display:none}.cols{columns:2;column-gap:20px}.cols section{break-inside:avoid}.cols h2{margin-top:0;padding-top:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition:none!important}}
+
+</style></head><body>
+<div id="app"><main id="main" tabindex="-1"><div class="wrap" id="view"><div class="empty" style="padding-top:26vh"><div id="hello"></div><b>Открываю…</b><span id="slow"></span></div></div></main><nav id="nav" aria-label="Разделы" hidden></nav></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+var REX_V = '7';
+// Сторож: если экран не запустился, человек увидит причину, а не вечную загрузку
+(function () { var bad = function (m) { if (window.REX_OK) return; var v = document.getElementById('view'); if (v) v.innerHTML = '<div class="empty" style="padding-top:26vh"><b>Экран не запустился</b><span></span><p style="margin-top:14px"><button class="btn main" onclick="location.reload()">Обновить</button></p></div>'; if (v) v.querySelector('span').textContent = m; };
+window.onerror = function (m) { bad('Покажите это сообщение: ' + m); }; setTimeout(function () { bad('Похоже, файл Index вставлен не полностью.'); }, 15000); })();
+</script>
+
+<script>
+(() => {
+const DEMO = false, SITE = true;
+// Отдельная страница узнаёт адрес сервера и ключ из личной ссылки: в самом файле их нет
+const grab = s => ({ api: (/(?:\/s\/|[#&?]a=)([\w-]{20,})/.exec(s) || [])[1] || '', key: (/[#&?]k=([\w-]+)/.exec(s) || [])[1] || '' });
+const siteBoot = () => { const g = grab(location.href); try { g.api = g.api || localStorage.getItem('itu-api') || ''; } catch (e) {} return { key: g.key, api: g.api, url: location.href.replace(/[#?].*$/, ''), name: 'Рекс', v: REX_V }; };
+const linkOf = k => SITE ? BOOT.url + '#a=' + BOOT.api + '&k=' + k : BOOT.url + '?k=' + k;
+const BOOT = DEMO ? null : SITE ? siteBoot() : window.REX_BOOT || { key: '', url: '', name: 'Рекс', v: '' };
+// Рабочее время. Даты хранятся строкой «2026-12-17T10:34» по Москве, расчёт идёт в минутах.
+var SLACK = 15; // превышение меньше 15 минут не считается
+function pm(s) { s = String(s); if (s.length === 10) s += 'T17:00'; var a = s.split(/[-T:]/).map(Number); return Date.UTC(a[0], a[1] - 1, a[2], a[3], a[4]) / 6e4; }
+function ps(m) { return new Date(Math.round(m) * 6e4).toISOString().slice(0, 16); }
+function dayLen(cal) { return (cal.to - cal.from) * 60; }
+function daySegs(d, cal) {
+  var x = new Date(d * 864e5), k = x.toISOString().slice(0, 10), w = x.getUTCDay();
+  if (cal.off[k] || ((w === 0 || w === 6) && !cal.on[k])) return [];
+  return [[cal.from * 60, (w === 5 && cal.fri ? cal.fri : cal.to) * 60]];
+}
+/** Сколько рабочих минут между двумя моментами */
+function wmin(a, b, cal) {
+  a = pm(a); b = pm(b); var s = 0; if (b <= a) return 0;
+  for (var d = Math.floor(a / 1440); d <= Math.floor(b / 1440); d++) daySegs(d, cal).forEach(function (g) { s += Math.max(0, Math.min(b, d * 1440 + g[1]) - Math.max(a, d * 1440 + g[0])); });
+  return s;
+}
+/** Момент, который наступит через столько рабочих минут */
+function wadd(a, min, cal) {
+  a = pm(a);
+  for (var d = Math.floor(a / 1440), n = 0; n < 3000; d++, n++) { var g = daySegs(d, cal); for (var i = 0; i < g.length; i++) { var from = Math.max(a, d * 1440 + g[i][0]), len = d * 1440 + g[i][1] - from; if (len <= 0) continue; if (min <= len) return ps(from + min); min -= len; } }
+  return ps(a);
+}
+function dur(m, cal) {
+  m = Math.round(m); var D = dayLen(cal), d, h;
+  if (m < 1) return '0 мин'; if (m < 60) return m + ' мин';
+  if (m < D) { h = Math.floor(m / 60); return h + ' ч' + (m % 60 ? ' ' + m % 60 + ' мин' : ''); }
+  h = Math.round(m / 60); d = Math.floor(h / (D / 60)); h = Math.round(h - d * D / 60); return d + ' раб. дн.' + (h && d < 10 ? ' ' + h + ' ч' : '');
+}
+/** Чистое время поручения: назначение, работа и проверка. Ожидание начальника управления не входит */
+function factOf(t, now, cal) { return t.tNew + t.tWork + t.tCheck + (/^(new|work|check)$/.test(t.status) ? wmin(t.since, now, cal) : 0); }
+function isOver(t, now, cal) { return factOf(t, now, cal) > t.plan + SLACK; }
+function verdict(t, now, cal) { var f = factOf(t, now, cal), x = f - t.plan; return 'Заложено ' + dur(t.plan, cal) + ', ушло ' + dur(f, cal) + '. ' + (x > SLACK ? 'Дольше плана на ' + dur(x, cal) + '.' : x < -SLACK ? 'Быстрее плана на ' + dur(-x, cal) + '.' : 'Точно по плану.'); }
+function fmtDt(s) { s = String(s); return s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) + (s.length > 10 ? ' ' + s.slice(11, 16) : ''); }
+
+const $ = (s, r = document) => r.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const P = { mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', sun: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>', team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 19.5c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500M16 5a3.500 3.500 0 010 6.500M18.500 14.600c1.700.9 2.700 2.500 3 4.900"/>', me: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', find: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>', fire: '<path d="M12 8v5M12 16.500v.01"/><path d="M12 3.500l9 16H3z"/>', inbox: '<path d="M4 13l2.500-8h11L20 13v6H4zM4 13h5l1 2.500h4L15 13h5"/>', back: '<path d="M9 7l-5 5 5 5M4 12h11a5 5 0 015 5v1"/>' };
+const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+// Щенок Рекс. Настроение: ok, sad (есть просрочка), sleep (поручений нет), yes (поручение закрыто)
+const pup = (m = 'ok', s = 56) => `<svg class="pup" viewBox="0 0 120 120" width="${s}" height="${s}" aria-hidden="true"><path d="M33 88c8 9 46 9 54 0l5 13c-14 12-50 12-64 0z" fill="#50badf"/><path d="M33 88c8 9 46 9 54 0l1.500 4c-11 9-46 9-57 0z" fill="#2f94bd"/><path d="M60 14c26 0 39 17 39 41 0 25-17 41-39 41S21 80 21 55c0-24 13-41 39-41z" fill="#f4c27d"/><path d="M60 14c26 0 39 17 39 41 0 12-4 22-10 29-14-3-23-14-23-30 0-14-6-27-6-40z" fill="#e9ac5f"/><path d="M60 17c5 10 6 20 6 30H54c0-10 1-20 6-30z" fill="#fff3df"/><g class="earl"><path d="M36 17C20 12 6 24 5 45c-1 17 5 29 13 29 10 0 12-16 14-29 1-10 4-20 4-28z" fill="#7b4122"/><path d="M33 22c-12-1-20 8-21 23-1 9 1 17 4 22" fill="none" stroke="#9a5831" stroke-width="4" stroke-linecap="round"/></g><g class="earr"><path d="M84 17c16-5 30 7 31 28 1 17-5 29-13 29-10 0-12-16-14-29-1-10-4-20-4-28z" fill="#7b4122"/></g><path d="M60 52c17 0 26 10 26 22 0 13-12 21-26 21s-26-8-26-21c0-12 9-22 26-22z" fill="#fff3df"/>${m === 'sleep' ? '<path d="M36 51c3 4 10 4 13 0M71 51c3 4 10 4 13 0" fill="none" stroke="#2b1a12" stroke-width="3.600" stroke-linecap="round"/>' : m === 'yes' ? '<path d="M36 52c3-6 10-6 13 0M71 52c3-6 10-6 13 0" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>' : `<circle cx="43" cy="49" r="7" fill="#2b1a12"/><circle cx="77" cy="49" r="7" fill="#2b1a12"/><circle cx="45.500" cy="46.500" r="2.400" fill="#fff"/><circle cx="79.500" cy="46.500" r="2.400" fill="#fff"/>`}${m === 'sad' ? '<path d="M33 40l11-6M87 40l-11-6" stroke="#7b4122" stroke-width="4" stroke-linecap="round"/>' : ''}<path d="M50 62c0-5 20-5 20 0 0 6-6 10-10 10s-10-4-10-10z" fill="#2b1a12"/><path d="M54 61.500c2-1.500 5-1.800 7-1.500" stroke="#8d7468" stroke-width="2" stroke-linecap="round" fill="none"/>${m === 'ok' || m === 'yes' ? '<path d="M53 80h14v6c0 9-14 9-14 0z" fill="#f47c8a"/><path d="M60 81v6" stroke="#d65a6b" stroke-width="2" stroke-linecap="round"/><path d="M60 72v6M46 76c2 6 11 7 14 2 3 5 12 4 14-2" fill="none" stroke="#2b1a12" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>' : m === 'sad' ? '<path d="M60 72v5M50 84c4-6 16-6 20 0" fill="none" stroke="#2b1a12" stroke-width="3.200" stroke-linecap="round"/>' : '<path d="M60 72v5M52 79c3 3 6 2 8-1 2 3 5 4 8 1" fill="none" stroke="#2b1a12" stroke-width="3.200" stroke-linecap="round"/>'}<circle cx="60" cy="106" r="11.500" fill="#fff"/><circle cx="60" cy="106" r="9.500" fill="#25a550"/><path d="M55.500 106.200l3.200 3.200 6-6.400" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Слово «РЕКС» контурами: одинаково выглядит без загрузки шрифта
+const wordmark = (h, cls = '') => `<svg class="wm ${cls}" viewBox="0 -764 3508 778" height="${h}" role="img" aria-label="Рекс"><path fill="var(--sky,#50badf)" d="M494 -750Q592 -750 662 -717Q733 -684 770 -624Q807 -565 807 -484Q807 -404 770 -344Q733 -284 662 -251Q592 -218 494 -218H298V0H65V-750ZM298 -402H479Q523 -402 548 -424Q572 -446 572 -484Q572 -524 548 -545Q523 -566 479 -566H298Z"/><path fill="currentColor" d="M1559 -457V-293H1148L1130 -186H1594V0H883L939 -375L883 -750H1589V-564H1130L1148 -457ZM1721 0V-750H1952V-310L2291 -750H2535L2283 -436L2546 0H2282L2136 -254L1932 0ZM3465 -319Q3453 -219 3396 -143Q3338 -67 3244 -25Q3149 17 3027 17Q2895 17 2796 -32Q2697 -81 2642 -169Q2587 -257 2587 -375Q2587 -493 2642 -581Q2697 -669 2796 -718Q2895 -767 3027 -767Q3149 -767 3244 -725Q3338 -683 3396 -608Q3453 -532 3465 -431H3231Q3221 -474 3194 -504Q3168 -535 3126 -552Q3084 -568 3027 -568Q2963 -568 2917 -545Q2871 -522 2846 -478Q2821 -435 2821 -375Q2821 -315 2846 -272Q2871 -229 2917 -206Q2963 -182 3027 -182Q3084 -182 3126 -198Q3168 -213 3194 -244Q3221 -275 3231 -319Z"/></svg>`;
+
+const ACT = ['new', 'work', 'check', 'accept'], ST = { new: 'Новое', work: 'В работе', check: 'На проверке', accept: 'На приёмке', done: 'Закрыто', cancel: 'Отменено' };
+const EV = { create: 'выдал(а) поручение', take: 'взял(а) на себя', assign: 'назначил(а) исполнителя', report: 'сдал(а) отчёт', approve: 'подтвердил(а) отчёт', back: 'вернул(а) отчёт на доработку', close: 'закрыл(а) поручение', return: 'вернул(а) с дополнительным поручением', ask: 'просит перенести срок', okdue: 'согласовал(а) новый срок', nodue: 'оставил(а) прежний срок', setdue: 'изменил(а) срок', cancel: 'отменил(а) поручение', move: 'передал(а) поручение:', comment: '' };
+// В слове «Рекс» выделено «ЕКС»
+const mark = h => { const n = BOOT ? BOOT.name : 'Рекс'; return n === 'Рекс' ? wordmark(h) : esc(n); };
+const hello = () => `<div class="mark" style="display:grid;justify-items:center;gap:10px;margin-bottom:18px">${pup('ok', 104)}${mark(26)}</div>`;
+let S = null, tab = 'today', F = { q: '', mode: 'act', dept: '', who: '', kind: '' }, stack = [], busy = false, key = BOOT ? BOOT.key : '';
+try { if (BOOT && !key) key = localStorage.getItem('itu-key') || ''; } catch (e) {}
+const me = () => who(S.me), who = id => S.staff.find(s => s.id === id) || { id: '', name: 'Не назначен', full: 'Не назначен', pos: '', dept: '' };
+const ms = d => { const [y, m, n] = d.slice(0, 10).split('-').map(Number); return Date.UTC(y, m - 1, n); }, now = () => ps(pm(S.now) + (Date.now() - S.got) / 6e4), left = t => Math.round((ms(t.due) - ms(now())) / 864e5);
+const D = () => dayLen(S.cal), T = m => dur(m, S.cal), fact = t => factOf(t, now(), S.cal), rest = t => wmin(now(), t.due, S.cal), hm = d => d.slice(11, 16);
+const nice = d => d ? new Date(ms(d)).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', '') : '', long = d => d ? new Date(ms(d)).toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' }) : '';
+const pl = (n, a, b, c) => { const x = n % 100, y = n % 10; return n + ' ' + (x > 10 && x < 20 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c); };
+const act = t => ACT.includes(t.status), late = t => act(t) && t.status !== 'accept' && t.due < now(), soon = t => act(t) && t.status !== 'accept' && !late(t) && rest(t) <= D();
+const kind = t => t.status === 'accept' ? 'acc' : late(t) ? 'late' : soon(t) ? 'soon' : 'ok', COL = { late: 'var(--rf)', soon: 'var(--of)', acc: 'var(--blue)', ok: 'var(--gf)' }, KN = { late: 'Просрочено', soon: 'Скоро срок', acc: 'На приёмке', ok: 'Есть время' };
+const HUE = [[211, 92], [262, 65], [330, 72], [14, 80], [150, 60], [188, 75], [235, 60], [35, 80]];
+const ava = (p, s) => { const i = Number(p.id) || 0, [h, c] = HUE[i % 8]; return `<span class="ava" aria-hidden="true" style="${s ? `--s:${s}px;` : ''}background:${p.id ? `linear-gradient(150deg,hsl(${h} ${c}% 56%),hsl(${h + 18} ${c}% 38%))` : '#8e8e93'}">${p.id ? esc(p.full.split(' ').slice(0, 2).map(w => w[0]).join('')) : '?'}</span>`; };
+const sort = a => a.slice().sort((x, y) => (pm(x.due) - pm(y.due)) || (y.urgent - x.urgent));
+// Копии общего поручения в списках показываются одной строкой
+const fold = a => { const by = {}, out = []; a.forEach(t => { if (!t.group || t.exec === S.me) return out.push(t); (by[t.group] = by[t.group] || []).push(t); }); Object.keys(by).forEach(g => { const l = by[g], all = S.tasks.filter(t => t.group === g); if (all.length < 2) return out.push(...l); const run = l.filter(t => act(t) && t.status !== 'accept').sort((x, y) => x.due < y.due ? -1 : 1); out.push({ many: l, all, group: g, id: l[0].id, title: l[0].title, urgent: l[0].urgent, due: (run[0] || l[0]).due, closed: l.map(t => t.closed).sort().pop(), status: run.length ? 'work' : l.some(t => t.status === 'accept') ? 'accept' : l[0].status }); }); return out; };
+const waits = t => t.many ? t.many.some(waits) : { chief: t.status === 'accept' || !!t.reqDue, head: t.status === 'new' || t.status === 'check' || (t.exec === S.me && t.status === 'work' && t.returns > 0), staff: t.status === 'work' && t.returns > 0 }[me().role];
+const sentN = a => a.filter(t => t.status === 'accept' || t.status === 'done').length;
+const doneP = a => a.filter(t => t.status === 'done' && t.plan > 0 && !t.simple), fits = t => fact(t) <= t.plan + SLACK;
+// Темп: сколько времени ушло по сравнению с планом. k берёт чистое время исполнителя или всего отдела
+const pace = (a, k) => { const d = doneP(a), p = d.reduce((s, t) => s + t.plan, 0), f = d.reduce((s, t) => s + k(t), 0); return { n: d.length, r: p ? f / p : 0, fit: d.filter(fits).length, ret: d.reduce((s, t) => s + t.returns, 0) }; };
+const paceTxt = x => x.n < 3 ? 'Мало данных для вывода' : x.r < .9 ? `Быстрее плана на ${Math.round(100 - x.r * 100)}%` : x.r > 1.1 ? `Дольше плана на ${Math.round(x.r * 100 - 100)}%` : 'Работает по плану';
+const paceCol = x => x.n < 3 ? 'var(--sub)' : x.r < .9 ? 'var(--gf)' : x.r > 1.1 ? 'var(--rf)' : 'var(--blue)', gauge = x => `<span class="gauge" aria-hidden="true"><i style="width:${Math.min(100, x.r * 50)}%;background:${paceCol(x)}"></i></span>`;
+const buzz = () => { try { navigator.vibrate && navigator.vibrate(9); } catch (e) {} };
+let tt; const toast = m => { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2800); };
+const viaNet = (a, p, end) => fetch('https://script.google.com/macros/s/' + BOOT.api + '/exec', { method: 'POST', credentials: 'omit', body: JSON.stringify({ k: key, a, p: { ...p, page: BOOT.url } }) }).then(r => r.text()).then(x => { let r; try { r = JSON.parse(x); } catch (e) { r = { error: 'Google не открыл данные. В развёртывании должен быть доступ «Все» и последняя версия кода', lost: true }; } end(r); }, () => end({ error: 'Нет связи. Проверьте интернет и повторите', lost: true }));
+const call = (a, p) => BOOT ? new Promise(done => {
+  // Ответ приходит ровно один раз: успех, ошибка или истёкшее ожидание
+  let t = setTimeout(() => end({ error: 'Google долго не отвечает. Попробуйте ещё раз', lost: true }), a === 'state' ? 45000 : 70000); const end = r => { if (!t) return; clearTimeout(t); t = 0; done(r && typeof r === 'object' ? r : { error: 'Google прислал пустой ответ. Попробуйте ещё раз', lost: true }); };
+  if (SITE) return viaNet(a, p, end);
+  try { google.script.run.withSuccessHandler(end).withFailureHandler(e => end({ error: /authoriz|permission|разреш/i.test(e && e.message || '') ? 'Google не дал доступ. Откройте ссылку в режиме инкогнито или выйдите из лишних аккаунтов Google' : 'Нет связи. Проверьте интернет и повторите', lost: true })).api(key, a, p || {}); } catch (e) { end({ error: 'Нет связи с Google. Обновите страницу', lost: true }); }
+}) : demoCall(a, p || {});
+
+function chip(t) {
+  if (t.status === 'done') return `<span class="chip" style="--c:var(--grn)">Закрыто</span>`; if (t.status === 'cancel') return `<span class="chip">Отменено</span>`;
+  if (t.status === 'accept') return `<span class="chip" style="--c:var(--blue)">Сдано</span>`;
+  const l = left(t), o = late(t), c = o ? 'var(--red)' : soon(t) ? 'var(--org)' : '', w = wmin(t.due, now(), S.cal); return `<span class="chip" style="${c && '--c:' + c}">${o ? (w ? '+' + T(w).replace(/раб\. /, '').replace(/ \d+ ч$/, m => w >= D() ? '' : m) : 'Срок вышел') : l === 0 ? 'до ' + hm(t.due) : l === 1 ? 'Завтра' : nice(t.due)}</span>`;
+}
+const row = t => { if (t.many) { const w = t.many.filter(x => x.status === 'accept').length; return `<button class="row" data-a="group" data-k="${esc(t.group)}"><span class="ava" style="background:var(--blue);color:var(--l18)">${ic('team').replace('<svg', '<svg width="21"')}</span><span class="t"><b>${t.urgent && act(t) ? '<span class="hot">Срочно. </span>' : ''}${esc(t.title)}</b><small>Сдали ${sentN(t.all)} из ${t.all.length}${w && me().role === 'chief' ? ` · ждут приёмки: ${w}` : ''}</small></span>${chip(t)}</button>`; } const p = who(t.exec || t.head); return `<button class="row" data-a="open" data-id="${t.id}">${ava(p)}<span class="t"><b>${t.urgent && act(t) ? '<span class="hot">Срочно. </span>' : ''}${esc(t.title)}</b><small>${t.status === 'done' && t.plan ? `План ${T(t.plan)}, ушло ${T(fact(t))}`.replace(/раб\. /g, '') : t.reqDue ? 'Просят перенос' : t.status === 'work' && t.returns ? 'Доработка' : ST[t.status]} · ${esc(p.name)} · ${esc(t.dept)}</small></span>${chip(t)}</button>`; };
+const list = a => `<div class="card">${a.map(row).join('')}</div>`, sect = (n, a) => a.length ? `<section><h2>${n} <span>${a.length}</span></h2>${list(sort(a))}</section>` : '';
+const empty = (b, p) => `<div class="card empty">${pup('sleep', 92)}<b>${b}</b>${p}</div>`;
+
+function today() {
+  const m = me(), A = fold(S.tasks.filter(act)), n = { late: 0, soon: 0, acc: 0, ok: 0 }; A.forEach(t => n[kind(t)]++);
+  const wait = A.filter(waits);
+  const r = 52, C = 2 * Math.PI * r, g = A.length > 1 ? 4 : 0; let off = 0;
+  const arcs = ['late', 'soon', 'acc', 'ok'].filter(k => n[k]).map(k => { const w = n[k] / A.length * C, o = off; off += w; return `<circle cx="66" cy="66" r="${r}" stroke="${COL[k]}" stroke-dasharray="${Math.max(1, w - g)} ${C}" stroke-dashoffset="${-o}"/>`; }).join('');
+  const left0 = new Set(), take = f => A.filter(t => !left0.has(t.id) && f(t) && left0.add(t.id));
+  const w0 = take(t => wait.includes(t)), l0 = take(late), s0 = take(soon), o0 = take(t => t.status !== 'accept');
+  const msg = !A.length ? ['Активных поручений нет', 'Можно выдохнуть'] : n.late ? [pl(n.late, 'поручение просрочено', 'поручения просрочены', 'поручений просрочено'), 'Начните с них'] : wait.length ? [pl(wait.length, 'поручение ждёт', 'поручения ждут', 'поручений ждут') + ' вас', 'Просроченных нет'] : ['Всё идёт по плану', 'Просроченных нет'];
+  const W = { chief: 'Ждут решения', head: 'Ждут вас', staff: 'Доработать' }[m.role], tile = (k, i, c, v, l) => `<button class="tile press" style="--c:${c}" data-a="kind" data-k="${k}"><i>${ic(i)}</i><b>${v}</b><span>${l}</span></button>`;
+  return `<header><div class="hi">${pup(!A.length ? 'sleep' : n.late ? 'sad' : 'ok', 62)}<div><p class="top"><span class="mark">${mark(13)}</span>${esc(long(S.today))}</p><h1>Сегодня</h1></div></div>${m.role === 'chief' ? `<button class="add press" data-a="new" aria-label="Новое поручение">${ic('plus')}</button>` : ava(m, 44)}</header>
+  <div class="hero"><div class="card ring"><svg viewBox="0 0 132 132" role="img" aria-label="Активных поручений: ${A.length}"><g transform="rotate(-90 66 66)"><circle cx="66" cy="66" r="52" stroke="var(--fill)"/>${arcs}</g><text x="66" y="77" text-anchor="middle" fill="currentColor" font-size="36" font-weight="800">${A.length}</text></svg><div><b>${msg[0]}</b><p>${msg[1]}</p></div></div>
+  <div class="tiles">${tile('wait', 'inbox', 'var(--blue)', wait.length, W)}${tile('late', 'fire', 'var(--rf)', n.late, 'Просрочено')}${tile('soon', 'sun', 'var(--of)', n.soon, 'Скоро срок')}${tile('', 'list', 'var(--pur)', A.length, 'Все активные')}</div></div>
+  <div class="cols">${sect({ chief: 'Ждут вашего решения', head: 'Распределить и проверить', staff: 'Вернули на доработку' }[m.role], w0)}${sect('Просрочено', l0)}${sect('Остался день или меньше', s0)}${sect(m.role === 'chief' ? 'Идут по плану' : 'Остальные', o0)}</div>${A.length ? '' : '<div style="height:16px"></div>' + empty(S.tasks.length ? 'Всё сделано' : 'Поручений пока нет', m.role === 'chief' ? 'Рекс ждёт команду<p style="margin-top:16px"><button class="btn main press" data-a="new">Выдать поручение</button></p>' : 'Новые поручения появятся здесь сами')}`;
+}
+function filtered() {
+  const q = F.q.trim().toLowerCase(), l = S.tasks.filter(t => (F.mode === 'act' ? act(t) : !act(t)) && (!F.dept || t.dept === F.dept) && (!F.who || t.exec === F.who) && (!q || [t.id, t.title, t.result, who(t.exec).full, who(t.head).full].join(' ').toLowerCase().includes(q)));
+  return (F.who ? l : fold(l)).filter(t => F.mode !== 'act' || !F.kind || (F.kind === 'wait' ? waits(t) : kind(t) === F.kind));
+}
+function results() { const a = filtered(); return `<h2>${{ wait: 'Ждут вас', late: 'Просрочено', soon: 'Скоро срок' }[F.mode === 'act' ? F.kind : ''] || (F.mode === 'act' ? 'Активные' : 'Закрытые')}${F.who ? ', ' + esc(who(F.who).name) : ''} <span>${a.length}</span></h2>${a.length ? list(F.mode === 'act' ? sort(a) : a.slice().sort((x, y) => y.closed > x.closed ? 1 : -1)) : empty('Здесь пусто', 'Измените поиск или фильтр')}`; }
+function tasks() {
+  const deps = [...new Set(S.tasks.map(t => t.dept))].sort(), c = (on, a, l) => `<button class="press" aria-pressed="${on}" ${a}>${l}</button>`;
+  return `<header><h1>Поручения</h1>${me().role === 'chief' ? `<button class="add press" data-a="new" aria-label="Новое поручение">${ic('plus')}</button>` : ''}</header>
+  <label class="search">${ic('find')}<input id="q" type="search" placeholder="Найти поручение или человека" aria-label="Поиск" value="${esc(F.q)}"></label>
+  <div class="seg">${c(F.mode === 'act', 'data-a="mode" data-k="act"', 'Активные')}${c(F.mode === 'done', 'data-a="mode" data-k="done"', 'Закрытые')}</div>
+  <div class="chips">${c(!F.dept && !F.kind && !F.who, 'data-a="reset"', 'Все')}${deps.length > 1 ? deps.map(d => c(F.dept === d, `data-a="dept" data-k="${esc(d)}"`, esc(d))).join('') : ''}${F.mode === 'act' ? [['wait', 'Ждут меня'], ['late', 'Просрочено'], ['soon', 'Скоро срок']].map(([k, l]) => c(F.kind === k, `data-a="kind" data-k="${k}"`, l)).join('') : ''}</div><div id="res">${results()}</div>`;
+}
+function bar(a) { const n = {}; a.forEach(t => { const k = kind(t); n[k] = (n[k] || 0) + 1; }); const ks = ['late', 'soon', 'acc', 'ok'].filter(k => n[k]); return `<div class="bar">${ks.map(k => `<i style="--c:${COL[k]};width:${100 * n[k] / a.length}%"></i>`).join('')}</div><div class="leg">${ks.map(k => `<span style="--c:${COL[k]}">${KN[k]}: ${n[k]}</span>`).join('') || '<span style="--c:var(--sub)">Активных нет</span>'}</div>`; }
+let mode2 = 'load';
+function team() {
+  const m = me(), A = S.tasks.filter(act), heads = S.staff.filter(s => s.role === 'head' && (m.role === 'chief' || s.dept === m.dept)), deps = [...new Set(heads.map(h => h.dept))];
+  const ppl = S.staff.filter(s => s.on !== false && s.role !== 'chief' && deps.includes(s.dept)).map(s => ({ s, a: A.filter(t => t.exec === s.id) })).sort((x, y) => y.a.length - x.a.length), mx = Math.max(1, ...ppl.map(p => p.a.length));
+  return `<header><h1>${m.role === 'chief' ? 'Отделы' : 'Мой отдел'}</h1></header><div class="seg" style="margin-bottom:14px"><button data-a="tmode" data-k="load" aria-pressed="${mode2 === 'load'}">Загрузка</button><button data-a="tmode" data-k="pace" aria-pressed="${mode2 === 'pace'}">План и факт</button></div>${mode2 === 'pace' ? paceView(deps) : `<div class="grid">${deps.map(d => { const a = A.filter(t => t.dept === d), o = pace(S.tasks.filter(t => t.dept === d), fact), nw = a.filter(t => t.status === 'new').length; return `<button class="dep press" data-a="dept" data-k="${esc(d)}"><h3>${esc(d)}<span>${a.length}</span></h3><p>${esc(heads.filter(h => h.dept === d).map(h => h.name).join(', '))}</p>${bar(a)}<p style="margin-top:12px">${o.n ? `Уложились в план: ${o.fit} из ${o.n}` : 'Закрытых пока нет'}${nw ? ` · не распределено: ${nw}` : ''}</p></button>`; }).join('')}</div>
+  <h2>Кто чем загружен</h2><div class="card">${ppl.map(({ s, a }) => `<button class="row" data-a="who" data-k="${esc(s.id)}">${ava(s)}<span class="t"><b>${esc(s.name)}</b><small>${esc(s.pos)}, ${esc(s.dept)}</small></span><span class="load"><i style="width:${100 * a.length / mx}%;--c:${a.some(late) ? 'var(--red)' : 'var(--blue)'}"></i></span><b style="width:22px;text-align:right">${a.length}</b></button>`).join('')}</div>`}`;
+}
+const mine = id => S.tasks.filter(t => t.exec === id), avg = (a, k) => a.length ? a.reduce((s, t) => s + t[k], 0) / a.length : 0;
+function paceView(deps) {
+  const ppl = S.staff.filter(s => s.role !== 'chief' && deps.includes(s.dept)).map(s => ({ s, x: pace(mine(s.id), t => t.tExec) })).filter(p => p.x.n).sort((a, b) => (b.x.n > 2) - (a.x.n > 2) || a.x.r - b.x.r);
+  return `<div class="grid">${deps.map(d => { const a = S.tasks.filter(t => t.dept === d), x = pace(a, fact), dn = doneP(a); return `<div class="dep"><h3>${esc(d)}</h3><p style="color:var(--ink);font-weight:600;margin:6px 0 10px">${paceTxt(x)}</p>${gauge(x)}<p style="margin-top:12px">${dn.length ? `Уложились: ${x.fit} из ${x.n}<br>В среднем назначают за ${T(avg(dn, 'tNew'))}, проверяют за ${T(avg(dn, 'tCheck'))}` : 'Закрытых пока нет'}</p></div>`; }).join('')}</div>
+  <h2>Сотрудники</h2><div class="card">${ppl.map(({ s, x }) => `<button class="row" data-a="person" data-k="${esc(s.id)}">${ava(s)}<span class="t"><b>${esc(s.name)}</b><small>${paceTxt(x)}</small></span><span style="width:96px;flex:none">${gauge(x)}<small style="display:block;font-size:13px;color:var(--sub);text-align:right;margin-top:6px">${x.fit} из ${x.n} в план</small></span></button>`).join('') || '<div class="empty">Появится после первых закрытых поручений</div>'}</div><p style="color:var(--sub);font-size:15px;margin:12px 6px">Риска посередине полосы: ваш план. Полоса короче, значит сделали быстрее. Считается только рабочее время самого исполнителя, вывод появляется после трёх закрытых поручений.</p>`;
+}
+function person(id) {
+  const s = who(id), a = doneP(mine(id)).sort((x, y) => y.closed > x.closed ? 1 : -1), x = pace(a, t => t.tExec);
+  open(s.name, `<div class="card prof" style="padding:18px 16px">${ava(s, 72)}<b>${paceTxt(x)}</b><p>${esc(s.pos)}, ${esc(s.dept)}</p></div><div class="card"><div class="kv"><span>Уложились в план</span><span>${x.fit} из ${x.n}</span></div><div class="kv"><span>Возвратов с дополнением</span><span>${x.ret}</span></div><div class="kv"><span>Переносов срока</span><span>${a.reduce((n, t) => n + t.moves, 0)}</span></div></div><h2>Закрытые поручения</h2>${a.map(t => `<button class="card note" style="display:block;width:100%" data-a="open" data-id="${t.id}"><b>${esc(t.title)}</b>${two(t, t.tExec, 'Исполнял')}${t.lateWhy ? `<p style="font-size:15px;margin-top:8px"><span class="hot">Причина: </span>${esc(t.lateWhy)}</p>` : ''}</button>`).join('')}`);
+}
+// Две полосы: план и факт
+const two = (t, f, l) => { const m = Math.max(t.plan, f, 1), o = f > t.plan + SLACK; return `<div class="two-bars">${[['Заложено', t.plan, 'var(--sub)'], [l, f, o ? 'var(--rf)' : 'var(--gf)']].map(([n, v, c]) => `<div><span>${n}</span><i><em style="width:${Math.max(2, 100 * v / m)}%;background:${c}"></em></i><b>${T(v)}</b></div>`).join('')}</div>`; };
+function prof() {
+  const m = me(), a = m.role === 'staff' ? S.tasks.filter(t => t.exec === m.id) : S.tasks, d = a.filter(t => t.status === 'done').length, o = m.role === 'staff' ? pace(a, t => t.tExec) : pace(a, fact);
+  return `<header><h1>Профиль</h1></header><div class="card prof">${ava(m)}<b>${esc(m.full)}</b><p>${esc(m.pos)}${m.role === 'chief' ? '' : ', ' + esc(m.dept)}</p></div><div class="card"><div class="kv"><span>Активных</span><span>${a.filter(act).length}</span></div><div class="kv"><span>Закрыто за полгода</span><span>${d}</span></div><div class="kv"><span>Уложились в план</span><span>${o.n ? `${o.fit} из ${o.n}` : 'пока нет данных'}</span></div>${o.n ? `<div class="kv"><span>Темп</span><span>${paceTxt(o)}</span></div>` : ''}</div>
+  ${m.role === 'chief' ? `<div class="card"><button class="row" data-a="links">${ic('team').replace('<svg', '<svg width="26" style="color:var(--blue)"')}<span class="t"><b>Ссылки для сотрудников</b><small>Личный вход каждого и таблица с данными</small></span></button></div>` : ''}
+  <div class="card"><div class="note"><small>Рекс на рабочем столе телефона</small><b>iPhone, Safari:</b> кнопка «Поделиться», затем «На экран Домой».\n<b>Android, Chrome:</b> меню ⋮, затем «Добавить на главный экран».\n\nСсылка личная: по ней входят под вашим именем.</div></div><div class="brand mark">${pup('ok', 46)}${mark(22)}</div>`;
+}
+function render(anim) {
+  const m = me(), T = [['today', 'sun', 'Сегодня'], ['tasks', 'list', 'Список']].concat(m.role === 'staff' ? [] : [['team', 'team', m.role === 'chief' ? 'Отделы' : 'Отдел']], [['prof', 'me', 'Профиль']]);
+  if (!T.some(x => x[0] === tab)) tab = 'today';
+  $('#nav').hidden = false; $('#nav').innerHTML = `<div class="side mark">${pup('ok', 44)}${mark(21)}</div>` + T.map(([k, i, l]) => `<button data-a="tab" data-k="${k}" ${tab === k ? 'aria-current="page"' : ''}>${ic(i)}${l}</button>`).join('');
+  const v = $('#view'), h = { today, tasks, team, prof }[tab](); if (!anim && v.last === h) return; v.last = v.innerHTML = h; v.last = h; v.classList.toggle('fade', !!anim); if (anim) $('#main').scrollTop = 0;
+}
+// Листы снизу
+function open(title, html, foot, draw) {
+  const v = document.createElement('div'); v.className = 'veil'; v.back = document.activeElement;
+  v.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="grab"><div><b>${esc(title)}</b><button class="x" data-a="close" aria-label="Закрыть окно">${ic('x')}</button></div></div><div class="body">${html}</div>${foot ? `<div class="foot">${foot}</div>` : ''}</div>`;
+  v.draw = draw; document.body.append(v); stack.push(v); v.offsetWidth; v.classList.add('on'); $('.x', v).focus({ preventScroll: true });
+  v.addEventListener('pointerdown', e => { if (e.target === v) close(); });
+  const g = $('.grab', v), s = $('.sheet', v); let y0 = null;
+  g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; g.setPointerCapture(e.pointerId); s.style.transition = 'none'; });
+  g.addEventListener('pointermove', e => { if (y0 !== null) s.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const end = e => { if (y0 === null) return; const d = e.clientY - y0; y0 = null; s.style.transition = s.style.transform = ''; if (d > 110) close(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end); return v;
+}
+function close() { stopVoice(); const v = stack.pop(); if (!v) return; v.classList.remove('on'); v.style.pointerEvents = 'none'; setTimeout(() => v.remove(), 420); if (v.back && v.back.isConnected) v.back.focus({ preventScroll: true }); }
+const closeAll = () => { while (stack.length) close(); };
+const links = s => esc(s).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+// Одна строка вместо инструкции: чей сейчас ход и что нажать
+function turn(t) {
+  const m = me(), mine = t.exec === m.id, head = m.role === 'head' && m.dept === t.dept, h = esc(who(t.head).name), e = esc(who(t.exec).name), go = x => `<div class="turn you"><b>Ваш ход</b>${x}</div>`, wait = x => `<div class="turn">${x}</div>`;
+  if (t.status === 'new') return head ? go('Выберите, кто сделает, или возьмите себе') : wait(`Ждём: ${h} выбирает исполнителя`);
+  if (t.status === 'work') return mine ? go(t.returns ? 'Доработайте и сдайте ещё раз' : t.simple ? 'Сделайте и нажмите «Выполнено»' : 'Сделайте и сдайте отчёт') : wait(`Делает ${e}`);
+  if (t.status === 'check') return head ? go('Прочитайте отчёт и подтвердите или верните') : wait(`Ждём: ${h} проверяет отчёт`);
+  if (t.status === 'accept') return m.role === 'chief' ? go('Примите работу или верните с дополнением') : wait('Сдано. Ждём решения начальника управления');
+  return '';
+}
+function detail(id) {
+  const t = S.tasks.find(x => x.id === id); if (!t) return null;
+  const m = me(), chief = m.role === 'chief', head = m.role === 'head' && m.dept === t.dept, ex = t.exec === m.id, A = act(t), b = (a, c, l, i) => `<button class="btn press ${c}" data-a="${a}" data-id="${id}">${i ? ic(i) : ''}${l}</button>`;
+  const step = { new: 0, work: 1, check: 2, accept: 3, done: 4, cancel: -1 }[t.status], self = t.simple || (t.exec && who(t.exec).role === 'head');
+  let f = [];
+  if (chief && (t.status === 'new' || t.status === 'work')) f.push(b('move', '', 'Передать другому'));
+  if (chief && t.status === 'accept') f.push(b('close1', 'ok', 'Принять и закрыть', 'check'), b('return', '', 'Вернуть с дополнением', 'back'));
+  else if (chief && A) f.push(`<div class="two">${b('setdue', '', 'Изменить срок')}${b('more', '', 'Закрыть сейчас')}</div>`);
+  else if (chief && t.status === 'done') f.push(b('return', '', 'Вернуть в работу', 'back'));
+  if (head && t.status === 'new') f.push(b('assign', 'main', 'Назначить исполнителя', 'team'), b('take', '', 'Беру на себя'));
+  if (head && t.status === 'check') f.push(b('approve', 'ok', 'Подтвердить отчёт', 'check'), b('back', '', 'Вернуть исполнителю', 'back'));
+  if (ex && t.status === 'work') f.push(b(t.simple && !isOver(t, now(), S.cal) ? 'doneS' : 'report', 'main', t.simple ? 'Выполнено' : 'Сдать отчёт', 'check'));
+  const alt = []; if (head && t.status === 'work' && !t.simple) alt.push(b('assign', '', 'Сменить исполнителя')); if ((ex || head) && (t.status === 'new' || t.status === 'work') && !t.reqDue) alt.push(b('ask', '', 'Перенести срок')); if (alt.length) f.push(alt.length > 1 ? `<div class="two">${alt.join('')}</div>` : alt[0]);
+  const ev = S.events.filter(e => e.task === id);
+  return { title: `Поручение № ${id}`, foot: f.join(''), html: `<p class="big">${t.urgent && A ? '<span class="hot">Срочно. </span>' : ''}${esc(t.title)}</p>${step < 0 ? '' : `<div class="steps ${step === 4 ? 'fin' : ''}">${['Назначить', 'Сделать', self ? 'Без проверки' : 'Проверить', 'Принять'].map((n, i) => `<div class="${i < step ? 'd' : i === step ? 'n' : ''}">${n}</div>`).join('')}</div>`}
+  ${turn(t)}${t.report && (t.status === 'check' || t.status === 'accept') ? `<div class="card note" style="margin-bottom:12px"><small>Отчёт, ${esc(who(t.exec).name)}</small>${links(t.report)}</div>` : ''}${t.reqDue ? `<div class="ask"><div><b>Просят перенести срок на ${nice(t.reqDue)}, ${hm(t.reqDue)}</b><p style="overflow-wrap:anywhere">${esc(t.reqWhy)}</p></div>${chief ? `<div class="two">${b('okdue', 'main', 'Согласовать')}${b('nodue', '', 'Отказать')}</div>` : ''}</div>` : ''}
+  <div class="card"><div class="kv"><span>Срок</span><span>${esc(long(t.due))}, ${hm(t.due)}</span></div><div class="kv"><span>Статус</span><span>${ST[t.status]}</span></div><div class="kv"><span>Отвечает</span><span class="who">${esc(who(t.head).name)}${ava(who(t.head), 30)}</span></div><div class="kv"><span>Исполняет</span><span class="who">${esc(who(t.exec).name)}${ava(who(t.exec), 30)}</span></div>${t.returns ? `<div class="kv"><span>Возвратов</span><span>${t.returns}</span></div>` : ''}${t.moves ? `<div class="kv"><span>Переносов срока</span><span>${t.moves}</span></div>` : ''}</div>
+  <div class="card note"><small>План и факт в рабочем времени</small>${two(t, fact(t), A && t.status !== 'accept' ? 'Прошло' : 'Ушло')}<p class="times"><span>Выдано <b>${nice(t.createdAt)}, ${hm(t.createdAt)}</b></span>${t.sentAt ? `<span>Сдано <b>${nice(t.sentAt)}, ${hm(t.sentAt)}</b></span>` : ''}${[['Назначение', 'tNew', 'new'], ['Работа', 'tWork', 'work'], ['Проверка', 'tCheck', 'check'], ['Ожидание приёмки', 'tAccept', 'accept']].map(([n, k, s]) => { const v = t[k] + (t.status === s ? wmin(t.since, now(), S.cal) : 0); return v >= 1 || t.status === s ? `<span>${n} <b>${T(v)}</b></span>` : ''; }).join('')}</p>${t.lateWhy ? `<p style="margin-top:10px"><span class="hot">Почему дольше плана: </span>${esc(t.lateWhy)}</p>` : ''}</div>
+  ${t.group && m.role !== 'staff' && S.tasks.filter(x => x.group === t.group).length > 1 ? `<div class="card"><button class="row" data-a="group" data-k="${esc(t.group)}"><span class="t"><b>Общее поручение</b><small>Сдали ${sentN(S.tasks.filter(x => x.group === t.group))} из ${S.tasks.filter(x => x.group === t.group).length}</small></span><span class="link">Показать всех</span></button></div>` : ''}
+  ${t.result ? `<div class="card note"><small>Какой нужен результат</small>${links(t.result)}</div>` : ''}${t.report && t.status !== 'check' && t.status !== 'accept' ? `<div class="card note"><small>${t.status === 'done' ? 'Отчёт' : 'Прошлый отчёт'}</small>${links(t.report)}</div>` : ''}
+  <h2>Ход работы</h2>${ev.map(e => `<div class="ev">${ava(who(e.by), 34)}<div><p><b>${esc(who(e.by).name)}</b> ${EV[e.type] || ''}</p>${e.text ? `<p class="bub">${links(e.text)}</p>` : ''}<small>${nice(e.at)}, ${esc(hm(e.at))}</small></div></div>`).join('')}${b('comment', '', 'Написать сообщение')}` };
+}
+function groupView(g) {
+  const l = S.tasks.filter(t => t.group === g); if (!l.length) return null;
+  const t = l[0], chief = me().role === 'chief', acc = l.filter(x => x.status === 'accept').length, dn = l.filter(x => x.status === 'done').length, A = l.filter(act), r = { accept: 0, check: 1, new: 2, work: 3, done: 4, cancel: 5 };
+  return { title: 'Общее поручение', html: `<p class="big">${t.urgent && A.length ? '<span class="hot">Срочно. </span>' : ''}${esc(t.title)}</p>${t.result ? `<div class="card note" style="margin-bottom:12px"><small>Какой нужен результат</small>${links(t.result)}</div>` : ''}<div class="card" style="padding:16px"><b style="font-size:21px;letter-spacing:-.02em">Сдали ${acc + dn} из ${l.length}</b><div class="bar" style="margin:12px 0 10px"><i style="--c:var(--gf);width:${100 * dn / l.length}%"></i><i style="--c:var(--blue);width:${100 * acc / l.length}%"></i></div><div class="leg"><span style="--c:var(--gf)">Закрыто: ${dn}</span><span style="--c:var(--blue)">Ждут приёмки: ${acc}</span><span style="--c:var(--sub)">В работе: ${A.length - acc}</span>${A.some(late) ? `<span style="--c:var(--rf)">Просрочено: ${A.filter(late).length}</span>` : ''}</div></div>
+  <div class="card" style="margin-top:12px">${l.slice().sort((x, y) => (late(y) - late(x)) || (r[x.status] - r[y.status]) || (who(x.exec || x.head).full > who(y.exec || y.head).full ? 1 : -1)).map(x => { const p = who(x.exec || x.head); return `<button class="row" data-a="open" data-id="${x.id}">${ava(p)}<span class="t"><b>${esc(p.name)}</b><small>${esc(x.dept)} · ${x.reqDue ? 'просит перенос' : ST[x.status].toLowerCase()}</small></span>${chip(x)}</button>`; }).join('')}</div>`,
+    foot: chief && A.length ? (acc ? `<button class="btn ok press" data-a="closeMany" data-k="${esc(g)}">${ic('check')}Принять всех сдавших: ${acc}</button>` : '') + `<button class="btn bad press" data-a="cancelMany" data-k="${esc(g)}">Отменить у остальных</button>`.replace('у остальных', acc || dn ? 'у всех, кто не закрыт' : 'поручение') : '' };
+}
+function showGroup(g) { const d = groupView(g); if (d) live(d, () => groupView(g)); }
+function show(id) { const d = detail(id); if (d) live(d, () => detail(id)); }
+function live(d, get) { { const v = open(d.title, d.html, d.foot, () => { const n = get(); if (!n || n.html + n.foot === v.was) return; v.was = n.html + n.foot; const s = $('.body', v).scrollTop; $('.body', v).innerHTML = n.html; $('.body', v).scrollTop = s; let f = $('.foot', v); if (n.foot) { if (!f) { f = document.createElement('div'); f.className = 'foot'; $('.sheet', v).append(f); } f.innerHTML = n.foot; } else if (f) f.remove(); }); } }
+// Срок задаётся рабочим временем или точной датой. Выходные и праздники пропускаются
+const dueNote = f => { if (!f.value) return ''; const b = f.dataset.base || now(), m = f.dataset.mins ? +f.dataset.mins : wmin(b, f.value, S.cal); return f.value <= now() ? '<span class="hot">Этот срок уже прошёл</span>' : `Сдать <b>${long(f.value)} до ${hm(f.value)}</b>. ${f.dataset.base ? 'Перенос на' : 'Это'} ${T(m)}, ночь и выходные не считаются.`; };
+function dueField(id, l, m, v, base) { const val0 = m ? wadd(base || now(), m, S.cal) : v, f = { value: val0, dataset: { mins: m || '', base: base || '' } }; return `<div><span class="lab">${l}</span><div class="chips" style="padding:0 0 10px">${[['4 часа', 240], ['1 день', D()], ['2 дня', 2 * D()], ['3 дня', 3 * D()], ['5 дней', 5 * D()], ['10 дней', 10 * D()]].map(([n, k]) => `<button class="press" data-a="date" data-for="${id}" data-k="${k}" aria-pressed="${m === k}">${base ? '+' : ''}${n}</button>`).join('')}</div><input class="in" type="datetime-local" id="${id}" data-due="1" data-mins="${m || ''}" data-base="${base || ''}" aria-label="Точный срок" value="${val0}"><p class="hint" id="${id}-t" style="margin-top:8px" aria-live="polite">${dueNote(f)}</p></div>`; }
+const dueVal = id => { const f = document.getElementById(id); return f.dataset.mins ? { mins: +f.dataset.mins } : { due: f.value.slice(0, 16) }; };
+const whyBox = t => fact(t) > t.plan - 30 ? `<div class="warn"><b>${verdict(t, now(), S.cal)}</b></div>` + area('why', isOver(t, now(), S.cal) ? 'Почему ушло больше времени (обязательно)' : 'Если не уложились, напишите почему', 'Например: ждали исходные данные от подрядчика 3 дня', t.lateWhy) : '';
+const area = (id, l, ph, val) => `<div class="f"><label class="lab" for="${id}">${l}</label><div class="say"><textarea id="${id}" placeholder="${esc(ph || '')}">${esc(val || '')}</textarea><button class="mic" data-a="mic" data-for="${id}" aria-pressed="false" aria-label="Надиктовать">${ic('mic')}<span>Надиктовать</span></button></div></div>`;
+// Диктовка: текст дописывается к уже введённому, его можно поправить руками
+let V = null;
+const micUI = (b, on) => { b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'Слушаю. Нажмите, чтобы закончить' : 'Надиктовать'; };
+function stopVoice() { if (!V) return; const v = V; V = null; micUI(v.b, false); v.off = true; try { v.stop && v.stop(); } catch (e) {} }
+function noVoice(v) { if (V === v) stopVoice(); v.f.focus(); toast('Диктовка здесь недоступна. На телефоне нажмите микрофон на клавиатуре'); }
+function heard(v, text, done) { if (V !== v || !v.f.isConnected) return; text = text.trim(); if (!text) return; const gap = v.base && !/\s$/.test(v.base) ? ' ' : ''; if (!v.base || /[.!?]\s*$/.test(v.base)) text = text[0].toUpperCase() + text.slice(1); v.f.value = v.base + gap + text; if (done) v.base = v.f.value; v.f.scrollTop = 1e5; }
+function listen(v) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return noVoice(v);
+  let live = false; const wait = setTimeout(() => { if (!live && V === v) noVoice(v); }, 12000);
+  const go = () => { const r = new R(); let got = false; r.lang = 'ru-RU'; r.interimResults = true; r.continuous = false; v.stop = () => r.stop(); v.quiet = v.quiet || 0;
+    r.onstart = () => { live = true; clearTimeout(wait); };
+    r.onresult = e => { got = true; v.quiet = 0; const x = e.results[e.results.length - 1]; heard(v, x[0].transcript, x.isFinal); };
+    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { clearTimeout(wait); if (V === v) noVoice(v); } };
+    r.onend = () => { v.base = v.f.value; if (!got && ++v.quiet > 2) { if (V === v) stopVoice(); return; } if (V === v && v.f.isConnected) setTimeout(() => { if (V === v) try { go(); } catch (e) { stopVoice(); } }, 150); };
+    r.start(); };
+  try { go(); } catch (e) { clearTimeout(wait); noVoice(v); }
+}
+const pick = (id, a) => `<div class="pick" id="${id}">${a.map(s => { const n = S.tasks.filter(t => act(t) && (s.role === 'head' && me().role === 'chief' ? t.dept === s.dept : t.exec === s.id)).length; return `<button data-a="pick" data-k="${esc(s.id)}" aria-pressed="false">${ava(s, 40)}<span>${esc(s.name)}<small>${me().role === 'chief' ? esc(s.dept) : esc(s.pos)} · ${n ? pl(n, 'поручение', 'поручения', 'поручений') + ' в работе' : 'свободен сейчас'}</small></span><em></em></button>`; }).join('')}</div>`;
+// Выбор получателей: начальники отделов, отдельные люди или все сразу
+let TO = { heads: [], people: [] };
+const hs = () => S.staff.filter(s => s.role === 'head' && s.on !== false), ps0 = () => S.staff.filter(s => s.role === 'staff' && s.on !== false), flip = (a, k) => { const i = a.indexOf(k); i < 0 ? a.push(k) : a.splice(i, 1); }, isAll = (a, b) => b.length > 0 && b.every(x => a.includes(x));
+const load1 = s => { const n = S.tasks.filter(t => act(t) && (s.role === 'head' ? t.dept === s.dept : t.exec === s.id)).length; return n ? pl(n, 'поручение', 'поручения', 'поручений') + ' в работе' : 'свободен сейчас'; };
+const tick = (a, s, on) => `<button data-a="${a}" data-k="${esc(s.id)}" aria-pressed="${on}">${ava(s, 40)}<span>${esc(s.name)}<small>${esc(a === 'toP' ? s.pos : s.dept)} · ${load1(s)}</small></span><em></em></button>`;
+function toView() {
+  const h = hs(), p = ps0(), n = TO.heads.length + TO.people.length, allH = isAll(TO.heads, h.map(s => s.id)), all = allH && isAll(TO.people, p.map(s => s.id)), nm = TO.people.map(i => who(i).name);
+  return `<div class="chips" style="padding:0 0 10px"><button class="press" data-a="toAll" data-k="heads" aria-pressed="${allH && !TO.people.length}">Всем начальникам</button><button class="press" data-a="toAll" data-k="all" aria-pressed="${all}">Вообще всем: ${h.length + p.length}</button></div><div class="pick" style="margin-bottom:8px">${h.map(s => tick('toH', s, TO.heads.includes(s.id))).join('')}<button data-a="people"><span class="ava" style="--s:40px;background:var(--fill);color:var(--blue)">${ic('team').replace('<svg', '<svg width="22"')}</span><span>Сотрудники напрямую<small>${!nm.length ? 'Не выбраны' : nm.length === p.length ? 'Все, ' + pl(nm.length, 'человек', 'человека', 'человек') : nm.length > 2 ? esc(nm.slice(0, 2).join(', ')) + ' и ещё ' + (nm.length - 2) : esc(nm.join(', '))}</small></span><span class="link" style="flex:none">Выбрать</span></button></div><p class="hint">${n > 1 ? `Выбрано: <b>${n}</b>. Каждый получит своё поручение и отчитается сам.` : 'Можно выбрать несколько человек.'}</p>`;
+}
+const toDraw = () => { const e = document.getElementById('n-to'); if (e) e.innerHTML = toView(); buzz(); };
+const ppView = () => { const p = ps0(); return [...new Set(p.map(s => s.dept))].map(d => { const l = p.filter(s => s.dept === d), on = l.every(s => TO.people.includes(s.id)); return `<h2 style="margin-top:14px;justify-content:space-between">${esc(d)}<button class="link" style="font-size:16px;min-height:44px;padding:0 8px" data-a="toD" data-k="${esc(d)}">${on ? 'Снять отдел' : 'Весь отдел'}</button></h2><div class="pick">${l.map(s => tick('toP', s, TO.people.includes(s.id))).join('')}</div>`; }).join(''); };
+const ppDraw = () => { const e = document.getElementById('pp'), b = e.closest('.body'), y = b.scrollTop; e.innerHTML = ppView(); b.scrollTop = y; toDraw(); };
+const val = id => { const e = document.getElementById(id); return e ? e.value : ''; }, picked = id => $(`#${id} [aria-pressed=true]`)?.dataset.k || '';
+const form = (t, h, l, go, cls) => { const v = open(t, h + '<p class="err" role="alert"></p>', `<button class="btn press ${cls || 'main'}" data-a="go">${l}</button>`); v.go = go; return v; };
+let seq = 0; const rids = {};
+async function send(a, p, ok, done) {
+  if (busy) return; busy = true; seq++; stopVoice(); const v = stack[stack.length - 1], bs = v ? [...v.querySelectorAll('button')].filter(b => b.dataset.a !== 'close') : [];
+  const id = a + JSON.stringify(p), gb = v && $('[data-a=go]', v), gt = gb && gb.textContent, er = v && $('.err', v); rids[id] = rids[id] || Math.random().toString(36).slice(2) + Date.now().toString(36);
+  bs.forEach(b => b.disabled = true); if (gb) gb.textContent = 'Отправляю…'; if (er) er.textContent = ''; const slow = setTimeout(() => toast('Сохраняю, Google отвечает медленно…'), 6000);
+  const r = await call(a, { ...p, rid: rids[id] });
+  clearTimeout(slow); busy = false; seq++; bs.forEach(b => b.disabled = false); if (gb) gb.textContent = gt; if (!r.lost) delete rids[id];
+  if (r.login) { S = null; closeAll(); return login(r.error); }
+  if (r.error) { if (er && er.isConnected && stack.includes(v)) { er.textContent = r.error; er.scrollIntoView({ block: 'nearest' }); } else toast(r.error); if (!r.lost) load(); return; }
+  r.got = Date.now(); S = r; full = r.got; buzz(); if (done && (!v || stack.includes(v))) done(r); render(); stack.forEach(x => x.draw && x.draw()); if (a === 'close') win(); toast(ok); if (r.mail) call('mail');
+}
+function win() { const w = document.createElement('div'); w.className = 'win'; w.innerHTML = `<div>${pup('yes', 168)}</div>`; document.body.append(w); setTimeout(() => w.remove(), 1550); }
+const X = {
+  tab: d => { if (d.k === 'tasks') F = { q: '', mode: 'act', dept: '', who: '', kind: '' }; tab = d.k; render(1); if (BOOT && !busy) load(); }, open: d => show(+d.id), close: () => close(), go: () => { const v = stack[stack.length - 1]; if (v && v.go) v.go(); },
+  mode: d => { F.mode = d.k; F.kind = ''; render(); }, reset: () => { F.dept = F.who = F.kind = ''; render(); },
+  kind: d => { const t = tab !== 'tasks'; if (t) F = { q: '', mode: 'act', dept: '', who: '', kind: d.k }; else F.kind = F.kind === d.k ? '' : d.k; tab = 'tasks'; render(t); },
+  dept: d => { const t = tab !== 'tasks'; if (t) F = { q: '', mode: 'act', dept: d.k, who: '', kind: '' }; else F.dept = F.dept === d.k ? '' : d.k; tab = 'tasks'; render(t); },
+  who: d => { F = { q: '', mode: 'act', dept: '', who: d.k, kind: '' }; tab = 'tasks'; render(1); },
+  pick: (d, e) => { e.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e)); buzz(); },
+  date: (d, e) => { const f = document.getElementById(d.for); f.dataset.mins = d.k; f.value = wadd(f.dataset.base || now(), +d.k, S.cal); e.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === e)); $('#' + d.for + '-t').innerHTML = dueNote(f); buzz(); }, mic: (d, b) => { if (V) { const same = V.b === b; stopVoice(); if (same) return; } const f = document.getElementById(d.for), v = V = { b, f, base: f.value }; micUI(b, true); buzz(); (BOOT ? listen : demoListen)(v); }, sw: (d, e) => e.setAttribute('aria-checked', e.getAttribute('aria-checked') !== 'true'),
+  new: () => { TO = { heads: [], people: [] }; form('Новое поручение', area('n-title', 'Что сделать', 'Например: подготовить справку по объекту') + area('n-result', 'Какой нужен результат', 'Что именно вы хотите получить') + '<span class="lab">Кому</span><div id="n-to">' + toView() + '</div>' + dueField('n-due', 'Сколько времени закладываете', 2 * D()) + '<button class="sw" id="n-urg" role="switch" aria-checked="false" data-a="sw">Срочно<i></i></button><button class="sw" id="n-simple" role="switch" aria-checked="false" data-a="sw" style="margin-top:8px"><span>Без отчёта<small style="display:block;color:var(--sub);font-weight:500;font-size:14px">Человек нажимает «Выполнено», вы принимаете</small></span><i></i></button><div style="height:12px"></div>', 'Выдать поручение', () => send('create', { title: val('n-title'), result: val('n-result'), ...TO, ...dueVal('n-due'), urgent: $('#n-urg').getAttribute('aria-checked') === 'true', simple: $('#n-simple').getAttribute('aria-checked') === 'true' }, TO.heads.length + TO.people.length > 1 ? 'Выдано: ' + pl(TO.heads.length + TO.people.length, 'человек', 'человека', 'человек') : 'Поручение выдано', close)); },
+  toH: d => { flip(TO.heads, d.k); toDraw(); }, toAll: d => { const h = hs().map(s => s.id), p = ps0().map(s => s.id); TO = d.k === 'heads' ? { heads: isAll(TO.heads, h) && !TO.people.length ? [] : h, people: [] } : isAll(TO.heads, h) && isAll(TO.people, p) ? { heads: [], people: [] } : { heads: h, people: p }; toDraw(); },
+  toP: d => { flip(TO.people, d.k); ppDraw(); }, toD: d => { const l = ps0().filter(s => s.dept === d.k).map(s => s.id), on = l.every(i => TO.people.includes(i)); TO.people = TO.people.filter(i => !l.includes(i)).concat(on ? [] : l); ppDraw(); },
+  people: () => { const v = open('Сотрудники напрямую', '<div id="pp">' + ppView() + '</div>', '<button class="btn main press" data-a="close">Готово</button>'); v.draw = null; },
+  group: d => showGroup(d.k), doneS: d => send('report', { id: +d.id }, 'Отмечено как выполненное'), closeMany: d => send('closeMany', { group: d.k }, 'Приняты все сдавшие', win),
+  cancelMany: d => form('Отменить поручение', area('x-text', 'Почему отменяете, если нужно пояснить'), 'Отменить у всех, кто не закрыт', () => send('cancelMany', { group: d.k, text: val('x-text') }, 'Поручение отменено', closeAll)),
+  take: d => send('take', { id: +d.id }, 'Вы исполнитель'), approve: d => { const t = S.tasks.find(x => x.id === +d.id); if (isOver(t, now(), S.cal) && !t.lateWhy) form('Подтвердить отчёт', whyBox(t), 'Подтвердить', () => send('approve', { id: +d.id, why: val('why') }, 'Отправлено на приёмку', close), 'ok'); else send('approve', { id: +d.id }, 'Отправлено на приёмку'); }, person: d => person(d.k), tmode: d => { mode2 = d.k; render(); }, close1: d => send('close', { id: +d.id }, 'Поручение закрыто', closeAll), okdue: d => send('okdue', { id: +d.id }, 'Новый срок согласован'), nodue: d => send('nodue', { id: +d.id }, 'Срок остался прежним'),
+  assign: d => { const t = S.tasks.find(x => x.id === +d.id); form('Кто исполнит', pick('a-who', S.staff.filter(s => s.dept === t.dept && s.role === 'staff' && s.on !== false && s.id !== t.exec)) + area('a-note', 'Уточнение, если нужно'), 'Назначить', () => send('assign', { id: +d.id, exec: picked('a-who'), text: val('a-note') }, 'Исполнитель назначен', close)); },
+  report: d => form('Отчёт', area('r-text', 'Что сделано', 'Коротко: результат и где лежит файл. Можно вставить ссылку') + whyBox(S.tasks.find(x => x.id === +d.id)), 'Сдать', () => send('report', { id: +d.id, text: val('r-text'), why: val('why') }, 'Отчёт сдан', close)),
+  back: d => form('Вернуть исполнителю', area('b-text', 'Что доработать'), 'Вернуть', () => send('back', { id: +d.id, text: val('b-text') }, 'Отчёт возвращён', close)),
+  return: d => { const t = S.tasks.find(x => x.id === +d.id); form('Вернуть с дополнением', area('v-text', 'Что ещё нужно сделать') + dueField('v-due', 'Сколько времени на доработку', t.due <= now() ? D() : 0, t.due), 'Вернуть в работу', () => send('return', { id: +d.id, text: val('v-text'), ...dueVal('v-due') }, 'Вернули в работу', close)); },
+  ask: d => { const t = S.tasks.find(x => x.id === +d.id); form('Перенести срок', area('k-text', 'Почему нужен перенос') + dueField('k-due', 'На сколько перенести', D(), '', t.due > now() ? t.due : now()), 'Отправить запрос', () => send('ask', { id: +d.id, text: val('k-text'), ...dueVal('k-due') }, 'Запрос отправлен', close)); },
+  setdue: d => { const t = S.tasks.find(x => x.id === +d.id); form('Изменить срок', dueField('s-due', 'Новый срок от этой минуты', 0, t.due), 'Сохранить', () => send('setdue', { id: +d.id, ...dueVal('s-due') }, 'Срок изменён', close)); },
+  more: d => form('Закрыть, не дожидаясь', area('m-text', 'Комментарий, если нужен') + `<button class="btn bad press" data-a="cancel" data-id="${d.id}">Отменить поручение</button><div style="height:12px"></div>`, 'Закрыть как выполненное', () => send('close', { id: +d.id, text: val('m-text') }, 'Поручение закрыто', closeAll), 'ok'),
+  cancel: d => send('cancel', { id: +d.id, text: val('m-text') }, 'Поручение отменено', closeAll),
+  comment: d => form('Сообщение', area('c-text', 'Текст'), 'Отправить', () => send('comment', { id: +d.id, text: val('c-text') }, 'Отправлено', close)),
+  move: d => { const t = S.tasks.find(x => x.id === +d.id); form('Передать другому', pick('mv', S.staff.filter(s => s.role !== 'chief' && s.on !== false && s.id !== (t.exec || t.head)).sort((a, b) => (b.role === 'head') - (a.role === 'head'))) + area('mv-t', 'Комментарий, если нужен'), 'Передать', () => send('move', { id: +d.id, to: picked('mv'), text: val('mv-t') }, 'Поручение передано', close)); },
+  retry: () => { $('#view').innerHTML = `<div class="empty" style="padding-top:26vh">${hello()}<b>Открываю…</b><span id="slow"></span></div>`; load(1); },
+  links: async () => { if (busy) return; busy = true; toast('Открываю список…'); const r = await call('links'); busy = false; if (r.error) return toast(r.error); if (!r.demo && !BOOT.url) return toast('Адрес приложения не определён. Откройте его по ссылке на /exec'); open('Ссылки для сотрудников', `<div class="card">${r.keys.map(k => { const s = who(k.id); return `<button class="row" data-a="copy" data-k="${esc(r.demo ? '' : linkOf(k.key))}">${ava(s)}<span class="t"><b>${esc(s.name)}</b><small>${esc(s.dept)} · ${k.mail ? 'почта указана' : 'почты нет, писем не будет'}</small></span><span class="link">Копировать</span></button>`; }).join('')}</div><div class="card note"><small>Важно</small>Отправляйте каждому только его ссылку. Чтобы закрыть доступ, поставьте в таблице «нет» в столбце «Доступ». Там же добавляются новые сотрудники и почта.</div>`, r.sheet ? `<a class="btn" target="_blank" rel="noopener" href="${esc(r.sheet)}">Открыть таблицу с данными</a>` : ''); },
+  copy: async d => { if (!d.k) return toast('В демо ссылок нет, в рабочей версии скопируется личная'); let ok = false; try { await navigator.clipboard.writeText(d.k); ok = true; } catch (e) { const x = document.createElement('textarea'); x.value = d.k; (stack[stack.length - 1] || document.body).append(x); x.select(); try { ok = document.execCommand('copy'); } catch (z) {} x.remove(); } ok ? toast('Ссылка скопирована') : open('Личная ссылка', `<textarea id="cp" readonly>${esc(d.k)}</textarea>`); },
+  login: async (d, b) => { if (busy) return; const raw = val('key').trim(); if (SITE) { const g = grab(raw); if (g.api) BOOT.api = g.api; if (!BOOT.api) return login('Вставьте ссылку целиком. Она начинается с https://'); } key = raw.replace(/^.*[?&]k=/, '').replace(/[&#\s].*$/, ''); if (!key) return login('Вставьте ключ или личную ссылку'); b = $('[data-a=login]'); b.disabled = true; b.textContent = 'Вхожу…'; await load(1); if (b.isConnected) { b.disabled = false; b.textContent = 'Войти'; } }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && X[b.dataset.a]) X[b.dataset.a](b.dataset, b); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target.id === 'key') X.login(); if (e.key === 'Tab' && stack.length) { const f = [...stack[stack.length - 1].querySelectorAll('button,input,textarea,a')].filter(x => !x.disabled), i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } });
+document.addEventListener('input', e => { if (e.target.dataset.due) { const f = e.target; f.dataset.mins = ''; f.parentNode.querySelectorAll('[data-a=date]').forEach(b => b.setAttribute('aria-pressed', false)); $('#' + f.id + '-t').innerHTML = dueNote(f); } if (V && e.target === V.f) V.base = V.f.value; if (e.target.id === 'q') { F.q = e.target.value; $('#res').innerHTML = results(); } });
+function login(msg) { $('#view').last = ''; $('#nav').hidden = true; $('#view').innerHTML = `<div class="login"><span class="logo">${pup('ok', 88)}</span><h1 class="mark">${mark(34)}</h1><p style="color:var(--sub)">Откройте личную ссылку, которую вам прислали, или вставьте её сюда.</p><input class="in" id="key" type="password" autocomplete="off" aria-label="Личная ссылка или ключ" placeholder="Личная ссылка или ключ"><p class="err" role="alert">${esc(msg || '')}</p><button class="btn main press" data-a="login">Войти</button></div>`; }
+let full = 0;
+function apply(r, first) {
+  if (r.login) { S = null; closeAll(); try { localStorage.removeItem('itu-key'); } catch (e) {} login(r.error); return; }
+  if (r.same) return;
+  if (r.error || !r.tasks) { if (!S && $('#key')) { login(r.error); $('#key').value = key; } else if (!S) { $('#view').innerHTML = `<div class="empty" style="padding-top:24vh">${pup('sad', 92)}<b>Не загрузилось</b>${esc(r.error || 'Неизвестный ответ')}<p style="margin-top:16px"><button class="btn main press" data-a="retry">Попробовать ещё раз</button></p></div>`; $('#view').last = ''; } else if (first) toast(r.error); return; }
+  try { if (BOOT) { localStorage.setItem('itu-key', key); if (SITE) localStorage.setItem('itu-api', BOOT.api); } } catch (e) {}
+  if (SITE && grab(location.href).key !== key) try { history.replaceState(null, '', linkOf(key)); } catch (e) {} // чтобы значок на рабочем столе сразу входил под своим именем
+  r.got = Date.now(); S = r; full = r.got; if (!(document.activeElement && document.activeElement.id === 'q')) render(first); stack.forEach(x => x.draw && x.draw());
+}
+async function load(first) {
+  if (BOOT && (!key || (SITE && !BOOT.api))) return login(); const n = ++seq, hint = setTimeout(() => { const e = $('#slow'); if (e) e.textContent = 'Google отвечает дольше обычного, ещё немного'; }, 7000);
+  const r = await call('state', S && !first && Date.now() - full < 6e5 ? { rev: S.rev } : {}); clearTimeout(hint);
+  if (n === seq && !busy) apply(r, first); // устаревший ответ не затирает свежие данные
+}
+if (BOOT) {
+  if (BOOT.v !== REX_V) { $('#view').innerHTML = `<div class="empty" style="padding-top:24vh">${pup('sad', 92)}<b>Файлы разных версий</b>Код: ${esc(BOOT.v || 'старый')}, Index: ${REX_V}. Вставьте оба последних файла и выпустите новую версию.</div>`; }
+  else {
+    setInterval(() => { if (!document.hidden && !busy && S) { load(); render(); stack.forEach(x => x.draw && x.draw()); } }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && S && !busy && Date.now() - S.got > 15000) { full = 0; load(); } });
+    if (BOOT.state) apply(BOOT.state, 1); else load(1);
+  }
+}
+
+window.REX_OK = 1;
+{ const h = $('#hello'); if (h) h.innerHTML = hello(); }
+// Красивый шрифт подгружается последним: без него всё работает на системном
+const font = () => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'; document.head.append(l); };
+document.readyState === 'complete' ? font() : addEventListener('load', font);
+})();
+</script><!--REX_END--></body></html>
