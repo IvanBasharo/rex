@@ -441,7 +441,7 @@ function swOf(t) {
 }
 let SW = null, swAte = 0;
 const swEnd = (r, u, x) => { r.classList.add('snap'); r.style.transform = x || ''; setTimeout(() => { if (!x) { r.classList.remove('drag', 'snap'); u && u.remove(); } }, 400); };
-const swUnder = r => { const u = document.createElement('div'); u.className = 'under'; u.style.top = r.offsetTop + 'px'; u.style.height = r.offsetHeight + 'px'; r.parentElement.classList.add('swp'); r.parentElement.insertBefore(u, r); r.classList.add('drag'); return u; };
+const swUnder = r => { r.parentElement.classList.add('swp'); const u = document.createElement('div'); u.className = 'under'; u.style.top = r.offsetTop + 'px'; u.style.height = r.offsetHeight + 'px'; r.parentElement.insertBefore(u, r); r.classList.add('drag'); return u; };
 const swPaint = (s, dx) => { const r = s.r, right = dx > 0, a = right ? r.dataset.sr : r.dataset.sl, lim = Math.min(120, r.offsetWidth * .35);
   if (!a) dx *= .18; r.style.transform = `translateX(${dx}px)`; const hit = !!a && Math.abs(dx) >= lim;
   s.u.className = 'under' + (right ? '' : ' l') + (a ? '' : ' no') + (hit ? ' hit' : '');
